@@ -16,7 +16,17 @@ permissions:
   contents: read
 
 jobs:
+  memory-order:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Check the memory-safe project import order
+        run: python3 scripts/order_builds.py --check
   palomar-preflight:
+    needs: memory-order
     uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@046554302064b2c83c2b924bea6db87fc5900c68
     with:
       repository: ${{ github.repository }}

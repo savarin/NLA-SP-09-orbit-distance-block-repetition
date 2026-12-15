@@ -2,9 +2,10 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "Result.main_theorem"
+    "NLA.SP09.doubling_decreases_orbit_distance",
+    "NLA.SP09.block_repetition_question_false"
   ],
   "definition_names": [],
   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
-  "enable_nanoda": false
+  "enable_nanoda": true
 }

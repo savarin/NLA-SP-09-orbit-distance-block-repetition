@@ -1,0 +1,42 @@
+{
+  "change": "Author-requested disclosure and model-attribution correction after reader 3",
+  "disclosure": "GPT 6.3 Astra constructs the proof. Claude Opus 5.5 and GPT 6.1 Sol formalize it in Lean. The author directs the research, verification and exposition. The proof has not been examined in depth by human experts; the novelty of its ideas has not been established.",
+  "mathematical_tex_unchanged": true,
+  "mathematical_tex_without_disclosure_sha256": "335ea36b1820ba9767c330b4180864c6f9e0a16f4202c6f6fbd744ccaa3a6ec4",
+  "frozen_review_packets_unchanged": true,
+  "preserved_comparator_receipt_sha256": "44697655755a3595e3cdcd057d8858ac66432b557d96172a377f1f532a631087",
+  "comparator_result": "Both kernels accepted; result retained without replay",
+  "unchanged_measured_proof_and_build_inputs": 166,
+  "metadata_only_hash_exception": {
+    "formalization.yaml": {
+      "measured_sha256": "0013aa0989333eabdbfe36f9e0f20f91d5b6ce01c3be84c9ef10153d80f3e662",
+      "current_sha256": "1400626dd537a09c23e5f141594842a5cb5da2b72465eaffc714164528893ed6"
+    }
+  },
+  "changed_document_sha256": {
+    "README.md": "e8e61e276f052a3aabdc193f89a9098ca40d9ed146fe9cdef37206a221019dbd",
+    "formalization.yaml": "1400626dd537a09c23e5f141594842a5cb5da2b72465eaffc714164528893ed6",
+    "paper/changes.md": "5be6e00b51b2861227e1935adfc87b9bf3590978daef93810e67957e0dedc8ab",
+    "paper/paper.pdf": "5ebff249b900218b040ec9e4f536d2a8dae20309e3f18e703fa1aa5ec0b537d8",
+    "paper/paper.tex": "7bace6ba4c6214c2d946649273675ef6d2533ba58248c5c8c85023c5e039b10c",
+    "reviews/2026-12-15-reader-1.md": "5917f86fb472c60d7b6e4df93773b60678a8d1d587045103334fccc78ba0644c",
+    "reviews/2026-12-15-reader-2.md": "ac3c421d1472bf8ea1d4595ae05b57000923fe2682f869b64218f464601b15cd",
+    "reviews/2026-12-15-reader-3.md": "ce87124105c6cbcc005fcd40b729bd470ae6959555da4c53277e497204ce22c8",
+    "reviews/README.md": "d3e252853d2e84a2fead972df7c1518edd47a0ee1852ac0bf460dd9b992b0ae5"
+  },
+  "publication_edits": {
+    "note": "After this amendment the documentation was rewritten for publication: README, blueprint, metadata, review index, and wording in the change list and certificate notes. Mathematics, Lean files, certificates and frozen review packets are unchanged. Of the inputs pinned by certificates/public-validation.json, only certificates/README.md and formalization.yaml now differ from the measured hashes, both in wording only.",
+    "measured_sha256": {
+      "certificates/README.md": "c0ad0599d0159b597d462cb6e057133d8a7719476b2ed2559eb7f3cc25eba3da",
+      "formalization.yaml": "0013aa0989333eabdbfe36f9e0f20f91d5b6ce01c3be84c9ef10153d80f3e662"
+    },
+    "final_sha256": {
+      "README.md": "f164110af8f204c71518d6ec49163c1f3539081a83a4e02ce08aa79862373d6f",
+      "BLUEPRINT.md": "1cf89f8819a664c476dd94d60c3e1903fc7856149cde63cfade8ebabf0ffff45",
+      "formalization.yaml": "f99e7899adffe80a496a3669c30675d601670d4ff706bd46c07e0f0d9ee945b8",
+      "reviews/README.md": "bf5f7cc72c2addd47f3b85fbee0ddeabbc7fd9263a1b8827168c8ed47b93db49",
+      "paper/changes.md": "a9a77d3a2f4168595705a444dfa13a2a166c94ceb08577ec1a2b3e6a8a463b80",
+      "certificates/README.md": "6c90814b3eda780ec0a81b9b59670e8b339bd92af8d0ac29ba08ed631f0523be"
+    }
+  }
+}

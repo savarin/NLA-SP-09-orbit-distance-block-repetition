@@ -1,5 +1,6 @@
 # cache and other artifacts produced by Lean's Lake build tool
 .lake/
+.build-slot/
 
 # LaTeX by-products; paper/paper.pdf itself is committed
 paper/*.aux
@@ -15,3 +16,6 @@ paper/*.toc
 # scratch files from scripts/check_boundary.py
 _palomar_axioms_*.lean
 __pycache__/
+
+# Local environment files are never publication inputs
+.env

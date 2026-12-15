@@ -1,4 +1,4 @@
 {
-  "before": "theorem main_theorem : (1 : ℝ) + 1 = 2 := by",
-  "after": "theorem main_theorem : (1 : ℝ) + 1 = 3 := by"
+  "before": "orbitDist (blockRepeat 2 (diagonal a)) (blockRepeat 2 (diagonal b)) <",
+  "after": "orbitDist (blockRepeat 1 (diagonal a)) (blockRepeat 1 (diagonal b)) <"
 }

@@ -17,7 +17,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 300
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -31,6 +31,8 @@ jobs:
           lint: false
           use-mathlib-cache: true
           use-github-cache: false
+      - name: Check the memory-safe project import order
+        run: python3 scripts/order_builds.py --check
       - name: Build the statement, the proof library and the Solution
         run: lake build
       - name: Check the trust boundary and the axioms

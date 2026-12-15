@@ -7,11 +7,17 @@ Authors: Ezzeri Esa
 module
 
 public import Proof.Defs
-public import Proof.ExampleLemma
+public import Proof.Matching
+public import Proof.Rigidity
+public import Proof.RigidityKernel
+public import Proof.TraceObstruction
+public import Proof.UpperBound
+public import Proof.LowerBound
 public import Proof.Main
 
 /-!
 # Proof library
 
-Root module: imports every file under `lean/Proof/`: `Defs`, one file per paper lemma, and `Main`.
+Root module: imports every file under `lean/Proof/`, one per paper statement plus `Defs`, the
+supporting `TraceObstruction`, and `Main`.
 -/

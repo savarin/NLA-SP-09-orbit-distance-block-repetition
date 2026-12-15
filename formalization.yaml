@@ -1,23 +1,17 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
-# Palomar reads this file. Every value below is a placeholder: replace the text, keep the structure.
+# Complete formalization; paper and review scope are recorded explicitly.
 version: "v0.4"
 
 project:
-  name: "One plus one is two"
-  # The registry abstract, shown word for word: one paragraph, about 100 words.
-  #   1. "Let A be ...": the objects in one sentence, no result yet.
-  #   2. "Then ...": the result. Use notation only for the claim itself, naming
-  #      each symbol in the same clause; say everything else in words.
-  #   3. One example a reader can check in their head: a 2 × 2 matrix, or
-  #      concrete values of the parameters.
-  #   4. Context: who asked, and the best earlier result.
-  #   Stay faithful to two sources: take symbols and terms from the problem as
-  #   posed, and claim exactly what the Lean statement proves. Spend a few words
-  #   on accuracy rather than round off; where the two sources differ, say how.
-  #   State the result only, not the paper or the proof method. While Lean steps
-  #   are open, add one sentence saying how many. Unicode, not LaTeX; no diagrams.
+  name: "Finite repetition can decrease unitary-orbit distance"
   description: >-
-    Placeholder: the abstract, following the comment above.
+    Let A and B be complex matrices of order n, and let δₙ(A,B) be the least operator-norm
+    distance between A and a unitary conjugate of B. Then there are diagonal A and B of order
+    eighteen with δ₃₆(A⊕A,B⊕B) < δ₁₈(A,B), where ⊕ is block sum, so repetition need not
+    preserve this distance for normal matrices. For example, zero and the identity stay
+    distance one apart after every repetition. Marcoux and Zhang asked whether repetition
+    preserves it; equality was known for normal matrices of order two, for self-adjoint pairs,
+    and when one matrix has at most two distinct eigenvalues.
   authors:
     - "Ezzeri Esa"
   responsible_maintainers:
@@ -25,44 +19,90 @@ project:
   license: "Apache-2.0"
 
 classification:
-  arxiv: ["math.GM"]
-  msc2020: ["00A05"]
+  arxiv: ["math.FA", "math.OA"]
+  msc2020: ["15A60", "15A18"]
 
+# Sources follow the paper's Context. Arguments adapted below; no original-proof entry.
 sources:
-  # Palomar's origin rule: either an original-proof entry for our own proof (its relationship
-  # "other", and every other source "background" or "other"), or, with no original-proof entry,
-  # at least one source the Lean "formalizes", "adapts" or "independently-proves".
-  - title: "Placeholder: the paper's title"
-    authors:
-      - "Ezzeri Esa"
-    type: "original-proof"
-    id: "Placeholder: this repository's GitHub URL"
-    location: "paper/paper.pdf and the Lean proof in this repository"
-    relationship: "other"
+  - title: "Finite repetition can decrease unitary-orbit distance"
+    authors: ["Ezzeri Esa"]
+    type: "manuscript"
+    id: "paper/paper.pdf in this repository"
+    location: "Theorem 1.2, existence form; Sections 2-7"
+    relationship: "formalizes"
     author_endorsement: "participated"
     note: >-
-      Placeholder: what the paper proves and what the Lean formalizes, then the AI disclosure.
-  - title: "Principia Mathematica, Volume 1"
-    authors:
-      - "Alfred North Whitehead"
-      - "Bertrand Russell"
-    type: "other"
-    id: "Placeholder: an arXiv, DOI or catalog identifier"
-    location: "Proposition *54.43"
+      The Lean proves existence of the order-18 pair and the negative answer.
+      The explicit-family statement and prescribed-count supplement are stronger paper claims.
+      GPT 6.3 Astra constructs the proof. Claude Opus 5.5 and GPT 6.1 Sol formalize it in Lean. The author
+      directs the research, verification and exposition. The proof has not been examined in depth by human
+      experts; the novelty of its ideas has not been established.
+  - title: "On Specht's Theorem in UHF C*-algebras"
+    authors: ["L. W. Marcoux", "Y. Zhang"]
+    type: "article"
+    id: "doi:10.1016/j.jfa.2020.108778"
+    location: "Section 5, Question 5.4"
     relationship: "background"
     author_endorsement: "not-contacted"
-    note: >-
-      Placeholder: where the problem was posed, and how this source relates
-      to the formal statement.
+    note: "Source of the finite-repetition question."
+  - title: "SP-09: Unitary-orbit distance under finite block repetition"
+    authors: ["Alex Townsend (catalog maintainer)"]
+    type: "other"
+    id: "https://github.com/ajt60gaibb/OpenProblemsInNLA/tree/main/eigenvalues-and-inverse-problems/SP-09"
+    location: "Problem statement and earlier results"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: "Supplies the question, definitions and recorded equality subclasses."
+  - title: "SP-09: First-order invariance under independent spectral splitting"
+    authors: ["Sidney Holden"]
+    type: "report"
+    id: "OpenProblemsInNLA, references/holden-sp-continuations-2026-09-14/SP-09/report.tex (SHA-256 1fc22083d7357b7a2b53202aee76c6a499ea809aaa7dcc65da237629032ddd9c)"
+    location: "Sections 3-4"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: "The argument adapts its reference geometry and local coordinates."
+  - title: "SP-09: An exact three-point amplification theorem"
+    type: "manuscript"
+    id: "OpenProblemsInNLA, references/holden-sp-continuations-2026-09-14/SP-09/submitted/prior_round2/prior/manuscript/SP09_writeup.tex (SHA-256 6e2a20c4e57a08c33dad9bf1f9b813bbfabdad3bbd20a595ddc83cdab288d936)"
+    location: "Main theorem and Sections 2-4"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: "Adapts the rigidity and relation-forcing argument; the manuscript names no author."
+  - title: "Exact trace certificate for the three-point theorem"
+    type: "certificate"
+    id: "OpenProblemsInNLA, references/holden-sp-continuations-2026-09-14/SP-09/submitted/prior_round2/prior/certificate/krause_certificate.json (SHA-256 bf91710c72d22f5b88de5405e2bc68ecef39ae14326e742650fb7fe4c6b7b30b)"
+    location: "Trace-certificate method described in the accompanying manuscript"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: "Credit for the method only. No entries or original reconstruction scripts are used."
+  - title: "Project-generated exact trace certificate for the three-point theorem"
+    type: "certificate"
+    id: "certificates/own_certificate.json (SHA-256 14b9d4119d0ae1918aeda915e8aa54bae540e44b3fb05a520ed21fd7ae29c8c9)"
+    location: "Whole file; certificates/OWN_FORMAT.md"
+    relationship: "other"
+    author_endorsement: "participated"
+    note: "Generated from the model; exact equations, positivity and relation kernels checked in Lean."
 
 status:
   scope: >-
-    Placeholder: exactly what is proved, and what remains open.
+    Complete: existence of diagonal complex matrices of order 18 whose operator-norm
+    unitary-orbit distance decreases after doubling, and negation of the catalog question.
+    The actual energy inequality is proved before the quadratic rate is derived.
+    The proof library and Solution have zero holes; Challenge's two intentional
+    statement holes are excluded from these counts. Both kernels and all controls pass
+    on the identical proof sources (certificates/validation.json).
+    A clean rebuild and a Comparator run with both kernels are recorded in
+    certificates/public-validation.json. The prescribed-repetition supplement is paper only.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
   main_results:
-    - declaration: "Result.main_theorem"
+    - declaration: "NLA.SP09.doubling_decreases_orbit_distance"
+      file: "lean/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "NLA.SP09.block_repetition_question_false"
       file: "lean/Solution.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -71,34 +111,79 @@ status:
 automation:
   methods:
     - method: "agent"
-      models: ["Placeholder: model names"]
-      framework: "Placeholder: the agent framework"
+      models: ["GPT 6.3 Astra", "Claude Opus 5.5"]
+      framework: "Codex and Claude Code"
       tool_setup: >-
-        Placeholder: the tools the agents used.
+        GPT 6.3 Astra constructed the proof. Claude Opus 5.5 wrote the Lean statement and the
+        proof skeleton, checked with full Lake builds and the boundary and axiom checks.
       prompting_notes: >-
-        Placeholder: what the agents were given.
+        The agents were given the catalog problem, the reviewed proof sources and this
+        repository's conventions.
+    - method: "agent"
+      models: ["GPT 6.1 Sol"]
+      framework: "Codex"
+      tool_setup: >-
+        Local Lean, Mathlib, bundled NanoDa and Python exact arithmetic. Builds ran under
+        scripts/lean_local.py with four Lean threads, a two-hour limit and an 8 GiB memory cap
+        (12 GiB for the final clean run). Fresh paper readers received frozen inputs.
+      prompting_notes: >-
+        The author supplied the problem, the source argument and a sequence of implementation
+        tasks, then asked for the lower bound to be completed without assuming its quadratic rate.
+        Implicit analytical steps were written out before formalization; publication work
+        expanded them in the paper and checked them with fresh readers.
   notes: >-
-    Placeholder: who did what, human and AI.
+    Own data replaced the original certificate. Model kernels, numerical feasibility,
+    exact projection and positivity witnesses are generated locally and checked exactly.
+    Small matrix hints are generated from the displayed arithmetic and checked by Lean.
+    One import chain serializes heavy project modules after a Mathlib barrier.
+    GPT 6.3 Astra constructs the proof. Claude Opus 5.5 and GPT 6.1 Sol formalize it in Lean. The author
+    directs the research, verification and exposition. The proof has not been examined in depth by human
+    experts; the novelty of its ideas has not been established. Claude Opus 5.5 wrote the Lean
+    statement and proof skeleton; GPT 6.1 Sol completed the proofs, generated the certificate and
+    expanded the paper. The disclosure was updated after reader 3; the mathematics is unchanged.
+    No human expert has reviewed the proof.
 
 fidelity:
   divergences: >-
-    Placeholder: every way the Lean statement differs from the source
-    statement, or "none".
+    (1) The Lean statement says less than the paper: it asserts that one
+    diagonal pair of order 18 exists, not that the explicit family A(t), B(t)
+    works for every small t > 0, and it omits the prescribed-repetition
+    supplement. (2) The orbit distance is an infimum over unitaries; the
+    catalog's minimum is the same number, by compactness. (3) A repeated
+    matrix is indexed by pairs (copy, index) rather than by 1..nk; relabelling
+    a basis is a unitary similarity, so the orbit distance is unchanged.
+    The catalog's U*BU, its operator norm, its normality condition AA* = A*A
+    and I_k (x) A are used as written.
 
 review:
   status: "agent-reviewed"
-  # The reviewers named in reviews/, each once, and no one else.
   reviewers:
-    - "Placeholder"
+    - "GPT 6.1 Sol"
   notes: >-
-    Placeholder: what was reviewed, by whom, and which checks passed.
+    reviews/ contains independent fresh-reader reports, mathematical findings, repairs
+    and exact revision copies. The third reader found no further missing mathematical bridge,
+    checked every C1-C24 passage and compared Context with the pinned cited sources.
+    Each report identifies its own checked scope; no review
+    is credited with later unread changes. Prior independent rebuilding and selected
+    theorem/axiom checks were made by Claude Opus 5.5. The identical proof sources passed
+    whole-closure Lean/NanoDa replay, axiom audits, Lean and certificate alterations,
+    and real Comparator statement-mutation control (certificates/validation.json).
+    A clean rebuild and a Comparator run with both kernels are in certificates/public-validation.json.
+    No human expert has reviewed the proof.
 
 alignment:
-  namespace: "Result"
+  namespace: "NLA.SP09"
   statements:
-    - source: "Placeholder: the source statement"
-      lean: "Result.main_theorem"
+    - source: "Paper, Theorem 1.2 (existence form)"
+      lean: "NLA.SP09.doubling_decreases_orbit_distance"
       module: "Solution"
-      status: "proved"
+      status: "completed"
       note: >-
-        Placeholder: how the Lean theorem matches the source.
+        Existence of the order-18 pair; see fidelity.divergences (1).
+    - source: "OpenProblemsInNLA SP-09, problem statement (negated)"
+      lean: "NLA.SP09.block_repetition_question_false"
+      module: "Solution"
+      status: "completed"
+      note: >-
+        The catalog's universal question, with n >= 3, k >= 2 and normal A, B,
+        is false.

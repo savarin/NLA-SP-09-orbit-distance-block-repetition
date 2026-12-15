@@ -1,0 +1,22 @@
+{
+  "repository": "https://github.com/ajt60gaibb/OpenProblemsInNLA",
+  "revision": "a80a92e75fe1cc51c038c1cc9e572ef7860f09eb",
+  "scope": "Cited references consulted only to check Context descriptions; no external files redistributed",
+  "files": [
+    {
+      "file": "eigenvalues-and-inverse-problems/SP-09/README.md",
+      "sha256": "930a5acc62636245a9057dcf819a44b463b22eea46247fc4734e26f5e80f3dfc",
+      "matches_repository_revision": true
+    },
+    {
+      "file": "references/holden-sp-continuations-2026-09-14/SP-09/report.tex",
+      "sha256": "1fc22083d7357b7a2b53202aee76c6a499ea809aaa7dcc65da237629032ddd9c",
+      "matches_repository_revision": true
+    },
+    {
+      "file": "references/holden-sp-continuations-2026-09-14/SP-09/submitted/prior_round2/prior/manuscript/SP09_writeup.tex",
+      "sha256": "6e2a20c4e57a08c33dad9bf1f9b813bbfabdad3bbd20a595ddc83cdab288d936",
+      "matches_repository_revision": true
+    }
+  ]
+}

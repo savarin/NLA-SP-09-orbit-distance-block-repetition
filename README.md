@@ -1,54 +1,87 @@
-# math
+# Finite repetition can decrease unitary-orbit distance
 
-<!-- In a result repository: the title names the question; then one paragraph states the theorem in words. -->
-The template for publishing one result per repository. It carries a placeholder result, 1 + 1 = 2 in ℝ,
-through every step: statement, proof, paper and checks. [TEMPLATE.md](TEMPLATE.md) explains the layout
-and how to start a new result.
+For complex matrices A and B of order n, let δₙ(A, B) be the least operator-norm distance ‖A − UBU*‖ over unitary U.
+There are diagonal complex matrices A and B of order 18 with δ₃₆(A ⊕ A, B ⊕ B) < δ₁₈(A, B): once both are repeated,
+a larger unitary can mix the copies and bring the orbits closer. This answers problem SP-09 of OpenProblemsInNLA, a
+question of Marcoux and Zhang, in the negative: block repetition need not preserve the orbit distance of normal
+matrices. Repetition never increases it, and for A = 0 and B = I it stays 1 at every order, since every unitary
+conjugate of I is I.
 
 ## Status
 
-<!-- Paper row: say who checked it and point to reviews/ for the revision each check read; never credit
-a check with a revision it did not read. Say "No human review" when true. -->
 | Part | State |
 |---|---|
-| Paper | placeholder, two pages |
-| Lean statement, `lean/Challenge.lean` | written; the boundary check passes |
-| Lean proof | proved, using only the three standard axioms |
+| Paper | final, 17 pages (`paper/paper.tex`, SHA-256 `7bace6ba…`); AI reader tests only, the third found no error or gap: [reviews/](reviews/README.md) |
+| Lean statement, `lean/Challenge.lean` | two theorems; imports only Mathlib; the boundary check passes |
+| Lean proof | proved with only the three standard axioms, no `sorry` in 118 proof files; [BLUEPRINT.md](BLUEPRINT.md) maps each paper step |
+| Proof data | an exact certificate generated here, `certificates/own_certificate.json`, checked by exact arithmetic and in Lean: [certificates/](certificates/README.md) |
 
 | Paper | Lean file | Proof |
 |---|---|---|
-| Lemma 2.1, Example lemma | `lean/Proof/ExampleLemma.lean` | proved |
-| Theorem 1.2 | `lean/Solution.lean`, proved in `lean/Proof/Main.lean` | proved |
+| Lemma 2.1, Matching | `lean/Proof/Matching.lean` | proved |
+| Theorem 3.1, Rigidity | `lean/Proof/Rigidity.lean` | proved, with the certificate |
+| Lemma 4.1, Traced Gram lift | `lean/Proof/LowerCompletedSquare.lean` | proved |
+| Proposition 5.1, Upper bound | `lean/Proof/UpperBound.lean` | proved |
+| Lemma 6.1, Tested Schur inequality | `lean/Proof/LowerSchurFamily.lean` | proved |
+| Lemma 6.2, One-sided control | `lean/Proof/LowerTransverse.lean` | proved |
+| Lemma 6.3, Rate from the actual energy | `lean/Proof/LowerActualEnergy.lean` | proved |
+| Lemma 6.4, Correction and forced sum | `lean/Proof/LowerCompactInputs.lean` | proved |
+| Lemma 6.5, Fourth-order limit | `lean/Proof/LowerFourthLimit.lean` | proved |
+| Proposition 6.6, Lower bound | `lean/Proof/LowerBound.lean` | proved |
+| Theorem 1.2 | `lean/Solution.lean`, proved in `lean/Proof/Main.lean` | proved, in existence form |
+| Theorem 1.4, Prescribed repetition count | none | paper only |
 
-## Main results
+The paper proves more than the Lean states: an explicit family A(t), B(t) that works for every small t > 0
+(Theorem 1.2), and a supplement (Theorem 1.4) on which repetition counts lower the distance. The Lean checks that
+one such pair of order 18 exists, and that the catalog's question therefore has a negative answer.
 
-- `Result.main_theorem`, stated in [lean/Challenge.lean](lean/Challenge.lean): 1 + 1 = 2 in ℝ.
+## Main results (namespace `NLA.SP09`)
+
+- `doubling_decreases_orbit_distance`: there are `a b : Fin 18 → ℂ` with
+  `orbitDist (blockRepeat 2 (diagonal a)) (blockRepeat 2 (diagonal b)) < orbitDist (diagonal a) (diagonal b)`.
+- `block_repetition_question_false`: it is not true that for every `n ≥ 3`, every `k ≥ 2` and all normal `A`, `B`
+  of order `n`, `orbitDist (blockRepeat k A) (blockRepeat k B) = orbitDist A B`.
+
+`orbitDist` is an infimum over unitaries, equal to the catalog's minimum by compactness. `blockRepeat k A` is
+`I_k ⊗ A` with rows indexed by (copy, index) pairs, a relabelling that changes no distance.
 
 ## How to check it
 
-`lean/Challenge.lean` is the only file to trust: a few lines saying what is proved. Everything else is
-checked by machine:
+`lean/Challenge.lean` is the only file to trust; everything else is checked by machine:
 
-    lake exe cache get && lake build
-    python3 scripts/check_boundary.py
-    bash scripts/negative_control.sh
+    lake exe cache get && lake build                     # 52 min cold on 4 threads; under 7 GiB
+    python3 scripts/check_boundary.py comparator.json    # two targets, imports and axioms
+    bash scripts/run_comparator.sh                       # Comparator with NanoDa; Linux, or LOCAL=1 on macOS
+    bash scripts/negative_control.sh                     # must reject one copy in place of two
+    python3 certificates/rigidity_check.py certificates/own_certificate.json   # the certificate, exactly
+
+The 118 proof files build one after another, which keeps memory under 7 GiB. On a shared machine,
+`python3 scripts/lean_local.py <command>` runs any of these under a two-hour, 8 GiB guard. Further controls,
+each rejecting altered data or a weakened step: [scripts/checks/](scripts/checks/README.md).
 
 ## Verification
 
-Each check on record, with its revision and date.
-<!-- List only runs whose log is saved; give Palomar runs their run ID and UTC date. A commit cannot
-cite its own Palomar run, so end with: "No Lean source, Lake file, toolchain, Comparator configuration
-or check script has changed since <commit>, so its runs cover every later commit." -->
+| Revision | Toolchain | Build | Boundary check | Comparator | Negative control | Date |
+|---|---|---|---|---|---|---|
+| final Lean files | v4.37.0-rc1 | clean project rebuild, 3,138 s on 4 threads | passed; axioms `propext`, `Classical.choice`, `Quot.sound` | Lean kernel and NanoDa: passed, 1,855 s; peak 6.7 GiB (macOS, LOCAL=1) | original accepted, changed doubling count rejected | 2026-12-15 |
 
-| Revision | Toolchain | Build | Boundary check | Negative control | Date |
-|---|---|---|---|---|---|
-| template before its first commit | v4.37.0-rc1 | 5 modules, 3.0 s | passed; axioms `Classical.choice`, `Quot.sound`, `propext` | baseline accepted; 1 + 1 = 3 rejected, 16 s | 2026-12-12 |
-| template with TEMPLATE.md, before its commit | v4.37.0-rc1 | 1,775 jobs, 6.8 s | passed; axioms `Classical.choice`, `Quot.sound`, `propext` | baseline accepted; 1 + 1 = 3 rejected, 16 s | 2026-12-13 |
+The run's record, [certificates/public-validation.json](certificates/public-validation.json), pins its 166 inputs.
+Of these, only the wording of `formalization.yaml` and `certificates/README.md` has changed since (the disclosure
+change: [reviews/disclosure-amendment.json](reviews/disclosure-amendment.json)). No Lean source, Lake file, toolchain,
+Comparator configuration, certificate or check script has changed since that run, so it covers this commit.
+Earlier the same Lean files passed a replay of the whole exported proof in both kernels, and controls: 17 altered
+certificates rejected, and Comparator rejecting a changed statement
+([certificates/validation.json](certificates/validation.json)).
 
 ## Novelty and audience
 
-In a result repository: what was searched and found; the AI disclosure, word for word as in
-`formalization.yaml` and the paper; who has checked the proof (see reviews/); and who the result is for.
+Before this proof the catalog listed SP-09 as partially resolved, with equality known in special cases.
+The proof builds on Holden's report and an earlier three-point manuscript, both in the catalog and cited in the
+paper; it makes no priority claim and uses none of the earlier certificate's data.
+GPT 6.3 Astra constructs the proof. Claude Opus 5.5 and GPT 6.1 Sol formalize it in Lean. The author directs the
+research, verification and exposition. The proof has not been examined in depth by human experts; the novelty of
+its ideas has not been established. It has been checked by AI agents; see [reviews/](reviews/README.md).
+The paper is for readers who know the spectral theorem, Schur complements and the inverse function theorem.
 
 ## License
 
