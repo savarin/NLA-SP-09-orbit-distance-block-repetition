@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 """Replay SP-09's certificate modules sequentially in Lean's default kernel.
 
-Run through scripts/lean_local.py lake env python3 -B scripts/replay_certificate.py,
-so Lake sets the search path once and the shared helper guards the whole job.
+Usage, from the repository root after `lake build`:
+    lake env python3 -B scripts/checks/replay_certificate.py
 This is Lean's own checker, not an independent implementation such as NanoDa.
 """
 from pathlib import Path
 import subprocess
 import time
 
-root = Path(__file__).resolve().parents[1]
+root = Path(__file__).resolve().parents[2]
 modules = ['Proof.' + p.stem for p in sorted((root / 'lean' / 'Proof').glob('Rigidity*.lean'))
            if p.stem != 'Rigidity']
 started = time.monotonic()

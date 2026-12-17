@@ -36,11 +36,8 @@ These generators read only our `coefficients_check.py` paper arithmetic and our 
 
 ## Verification and scope
 
-All Lean/Lake/kernel calls use `scripts/lean_local.py`: 2 hours, four threads, owned-job cleanup,
-and an 8 GiB memory cap (12 GiB for the final clean run).
-All 118 Proof compilers form one import chain after the Mathlib barrier.
-`check_rigidity_kernels.py` exports selected roots transitively and runs both full kernels.
+All 118 Proof files form one import chain after the Mathlib barrier, which keeps a build under 7 GiB.
 Only propext, Classical.choice and Quot.sound are permitted.
 The proof library and Solution have zero sorries. Both final selected declarations are complete.
-`validation.json` pins the identical proof sources, prior full kernel replay, cold build and controls.
-`public-validation.json` records the final clean rebuild and Comparator run with both kernels.
+Earlier runs are recorded in `../verification/`: `validation.json` pins the proof sources, a full kernel replay,
+a cold build and the controls; `public-validation.json` records the clean rebuild and Comparator run with both kernels.

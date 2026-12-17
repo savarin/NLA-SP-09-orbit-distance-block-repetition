@@ -40,4 +40,4 @@ The nonzero distinguished trace gives the same strict contradiction below the ri
 Run the generator locally, pin its output, run `rigidity_check.py`, then `rigidity_negative.py`.
 Only after both pass, use `export_lean.py` and rebuild through the required bounded helper.
 The artifact's provenance retains versions, settings and exact hashes; raw discovery output stays local.
-`validation.json` summarizes the exact checks and corrupted-input controls.
+`../verification/validation.json` summarizes the exact checks and corrupted-input controls.
