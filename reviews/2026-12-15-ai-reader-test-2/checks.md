@@ -1,6 +1,6 @@
 # Exact and analytical checks
 
-All checks concern the frozen revision pinned in the [review](2026-12-15-reader-2.md).
+All checks concern the frozen revision pinned in the [review](../2026-12-15-ai-reader-test-2.md).
 No floating-point numerical optimization is used as proof evidence in this review.
 
 ## F: Explicit finite computations independently recomputed

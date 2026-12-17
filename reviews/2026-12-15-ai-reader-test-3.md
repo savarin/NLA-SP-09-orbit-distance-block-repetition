@@ -44,4 +44,4 @@ The checker passed all three strict positive row-margin tests, all 109 trace gro
 | C23 | Correct, V: multiset continuity, fixed gcd degrees, connected lifting and quantified truth invariance. |
 | C24 | Correct, F/V: all 36 sums, forced cycle matchings and the ordered residual Gram expansion. |
 
-Additional check details: [reader calculation and argument notes](2026-12-15-reader-3-checks.md).
+Additional check details: [reader calculation and argument notes](2026-12-15-ai-reader-test-3/checks.md).

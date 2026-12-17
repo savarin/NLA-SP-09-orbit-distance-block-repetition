@@ -29,7 +29,7 @@ Checked the complete analytical argument, rigidity reduction and supplement as m
 Ran the supplied checker, then wrote independent exact matrix and cyclic-word replays with separate arithmetic.
 All displayed finite tables, positivity margins, 109 trace groups and three relation-kernel dimensions agree.
 Independent replay rejects a corrupted constant Gram coefficient and a corrupted relation-kernel entry.
-See [check details](2026-12-15-reader-2-checks.md); helpers and raw output remain only in ignored local storage.
+See [check details](2026-12-15-ai-reader-test-2/checks.md); helpers and raw output remain only in ignored local storage.
 
 # Not checked
 
@@ -40,8 +40,8 @@ Claims about actual formal-statement wording and Lean acceptance remain reported
 
 # Findings
 
-[C1–C12](2026-12-15-reader-2-c1-c12.md) and [C13–C24](2026-12-15-reader-2-c13-c24.md) judge every passage.
+[C1–C12](2026-12-15-ai-reader-test-2/c1-c12.md) and [C13–C24](2026-12-15-ai-reader-test-2/c13-c24.md) judge every passage.
 **E** means an omitted intermediate inference I supplied; **F** means an explicitly advertised finite computation
 I independently recomputed; **V** means an explicit argument I verified. F and V are not missing exposition.
-The E derivations are in [reconstructions](2026-12-15-reader-2-reconstructions.md); none changes a conclusion.
+The E derivations are in [reconstructions](2026-12-15-ai-reader-test-2/reconstructions.md); none changes a conclusion.
 No paper changes made. Source-reported history should not be promoted to verified priority on this review's authority.

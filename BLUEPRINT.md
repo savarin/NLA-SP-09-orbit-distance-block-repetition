@@ -75,5 +75,6 @@ Generated here and checked by Lean, never trusted: `RigidityData{0,1,2}.lean`, `
 
 ## Build
 
-All 118 proof modules form one import chain after the Mathlib barrier, so the build stays under 7 GiB. Checks and
-their records: `certificates/validation.json` and `certificates/public-validation.json`.
+All 118 proof modules form one import chain after the Mathlib barrier, so the build stays under 7 GiB. Earlier runs and
+their records: `verification/validation.json` and `verification/public-validation.json`; the README's
+Verification table lists each run.

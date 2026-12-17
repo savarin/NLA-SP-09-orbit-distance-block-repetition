@@ -90,9 +90,9 @@ status:
     The actual energy inequality is proved before the quadratic rate is derived.
     The proof library and Solution have zero holes; Challenge's two intentional
     statement holes are excluded from these counts. Both kernels and all controls pass
-    on the identical proof sources (certificates/validation.json).
+    on the identical proof sources (verification/validation.json).
     A clean rebuild and a Comparator run with both kernels are recorded in
-    certificates/public-validation.json. The prescribed-repetition supplement is paper only.
+    verification/public-validation.json. The prescribed-repetition supplement is paper only.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -124,7 +124,7 @@ automation:
       framework: "Codex"
       tool_setup: >-
         Local Lean, Mathlib, bundled NanoDa and Python exact arithmetic. Builds ran under
-        scripts/lean_local.py with four Lean threads, a two-hour limit and an 8 GiB memory cap
+        a local guard with four Lean threads, a two-hour limit and an 8 GiB memory cap
         (12 GiB for the final clean run). Fresh paper readers received frozen inputs.
       prompting_notes: >-
         The author supplied the problem, the source argument and a sequence of implementation
@@ -167,8 +167,8 @@ review:
     is credited with later unread changes. Prior independent rebuilding and selected
     theorem/axiom checks were made by Claude Opus 5.5. The identical proof sources passed
     whole-closure Lean/NanoDa replay, axiom audits, Lean and certificate alterations,
-    and real Comparator statement-mutation control (certificates/validation.json).
-    A clean rebuild and a Comparator run with both kernels are in certificates/public-validation.json.
+    and real Comparator statement-mutation control (verification/validation.json).
+    A clean rebuild and a Comparator run with both kernels are in verification/public-validation.json.
     No human expert has reviewed the proof.
 
 alignment:

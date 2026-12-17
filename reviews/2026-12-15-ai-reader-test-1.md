@@ -30,12 +30,12 @@ Not checked: historical priority/attribution and external cited papers; generati
 actual Lean statements, builds, axioms, NanoDa results or correspondence between the formal code and this family.
 The supplied certificate's mathematics is checked; its claimed independent generation is only reported.
 
-Each C1–C16 passage is classified in [details 1](reader-1-details-1.md).
+Each C1–C16 passage is classified in [details 1](2026-12-15-ai-reader-test-1/details-1.md).
 Every substantive reconstruction or verification has exact source locations and derivations in
-[details 2](reader-1-details-2.md), [details 3](reader-1-details-3.md),
-[details 4](reader-1-details-4.md) and [details 5](reader-1-details-5.md).
-The independent arithmetic is retained in [matrix checks](reader-1-matrix-check.py) and
-[certificate checks](reader-1-certificate-check.py); run the latter with the frozen JSON path as its sole argument.
+[details 2](2026-12-15-ai-reader-test-1/details-2.md), [details 3](2026-12-15-ai-reader-test-1/details-3.md),
+[details 4](2026-12-15-ai-reader-test-1/details-4.md) and [details 5](2026-12-15-ai-reader-test-1/details-5.md).
+The independent arithmetic is retained in [matrix checks](2026-12-15-ai-reader-test-1/matrix-check.py) and
+[certificate checks](2026-12-15-ai-reader-test-1/certificate-check.py); run the latter with the frozen JSON path as its sole argument.
 Tags distinguish **E**: a missing intermediate derivation needing exposition; **F**: a stated finite computation
 independently recomputed; **V**: an already explicit derivation verified without a request for added exposition.
 

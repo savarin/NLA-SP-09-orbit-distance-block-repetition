@@ -1,4 +1,4 @@
-# Finite repetition can decrease unitary-orbit distance
+# NLA-SP-09: Unitary-orbit distance under finite block repetition
 
 For complex matrices A and B of order n, let δₙ(A, B) be the least operator-norm distance ‖A − UBU*‖ over unitary U.
 There are diagonal complex matrices A and B of order 18 with δ₃₆(A ⊕ A, B ⊕ B) < δ₁₈(A, B): once both are repeated,
@@ -11,9 +11,9 @@ conjugate of I is I.
 
 | Part | State |
 |---|---|
-| Paper | final, 17 pages (`paper/paper.tex`, SHA-256 `7bace6ba…`); AI reader tests only, the third found no error or gap: [reviews/](reviews/README.md) |
+| Paper | final, 17 pages (`paper/paper.tex`, SHA-256 `7bace6ba…`). No human review. AI checks only; the last read `fb3aad12…`, and reviews/ lists every change since: [reviews/](reviews/README.md) |
 | Lean statement, `lean/Challenge.lean` | two theorems; imports only Mathlib; the boundary check passes |
-| Lean proof | proved with only the three standard axioms, no `sorry` in 118 proof files; [BLUEPRINT.md](BLUEPRINT.md) maps each paper step |
+| Lean proof | proved, using only the three standard axioms; [BLUEPRINT.md](BLUEPRINT.md) maps each paper step |
 | Proof data | an exact certificate generated here, `certificates/own_certificate.json`, checked by exact arithmetic and in Lean: [certificates/](certificates/README.md) |
 
 | Paper | Lean file | Proof |
@@ -28,14 +28,17 @@ conjugate of I is I.
 | Lemma 6.4, Correction and forced sum | `lean/Proof/LowerCompactInputs.lean` | proved |
 | Lemma 6.5, Fourth-order limit | `lean/Proof/LowerFourthLimit.lean` | proved |
 | Proposition 6.6, Lower bound | `lean/Proof/LowerBound.lean` | proved |
-| Theorem 1.2 | `lean/Solution.lean`, proved in `lean/Proof/Main.lean` | proved, in existence form |
 | Theorem 1.4, Prescribed repetition count | none | paper only |
+| Theorem 1.2, in existence form | `lean/Solution.lean`, proved in `lean/Proof/Main.lean` | proved |
 
-The paper proves more than the Lean states: an explicit family A(t), B(t) that works for every small t > 0
+Supporting facts have files of their own, listed in [BLUEPRINT.md](BLUEPRINT.md). The paper proves more than the
+Lean states: an explicit family A(t), B(t) that works for every small t > 0
 (Theorem 1.2), and a supplement (Theorem 1.4) on which repetition counts lower the distance. The Lean checks that
 one such pair of order 18 exists, and that the catalog's question therefore has a negative answer.
 
-## Main results (namespace `NLA.SP09`)
+## Main results
+
+Stated in [lean/Challenge.lean](lean/Challenge.lean), namespace `NLA.SP09`; one line for each theorem Comparator checks.
 
 - `doubling_decreases_orbit_distance`: there are `a b : Fin 18 → ℂ` with
   `orbitDist (blockRepeat 2 (diagonal a)) (blockRepeat 2 (diagonal b)) < orbitDist (diagonal a) (diagonal b)`.
@@ -47,35 +50,35 @@ one such pair of order 18 exists, and that the catalog's question therefore has 
 
 ## How to check it
 
-`lean/Challenge.lean` is the only file to trust; everything else is checked by machine:
+`lean/Challenge.lean` is the only file to trust: 22 lines of Lean code (67 with comments) that define the orbit
+distance and block repetition, and state the two theorems. Everything else is checked by machine:
 
-    lake exe cache get && lake build                     # 52 min cold on 4 threads; under 7 GiB
-    python3 scripts/check_boundary.py comparator.json    # two targets, imports and axioms
-    bash scripts/run_comparator.sh                       # Comparator with NanoDa; Linux, or LOCAL=1 on macOS
-    bash scripts/negative_control.sh                     # must reject one copy in place of two
+    lake exe cache get && lake build         # about 48 min for the project after the cache
+    uv run scripts/check_boundary.py         # the two targets, imports and axioms
+    bash scripts/run_comparator.sh           # Comparator with NanoDa; Linux, or LOCAL=1 on macOS
+    bash scripts/negative_control.sh         # must reject one copy in place of two
     python3 certificates/rigidity_check.py certificates/own_certificate.json   # the certificate, exactly
 
-The 118 proof files build one after another, which keeps memory under 7 GiB. On a shared machine,
-`python3 scripts/lean_local.py <command>` runs any of these under a two-hour, 8 GiB guard. Further controls,
-each rejecting altered data or a weakened step: [scripts/checks/](scripts/checks/README.md).
+The 118 proof files build one after another, which keeps memory under 7 GiB. Further controls, which reject
+altered data or a weakened step: [scripts/checks/](scripts/checks/README.md).
 
 ## Verification
 
+Each check on record, with its revision and date; full records in [verification/](verification/).
+
 | Revision | Toolchain | Build | Boundary check | Comparator | Negative control | Date |
 |---|---|---|---|---|---|---|
-| final Lean files | v4.37.0-rc1 | clean project rebuild, 3,138 s on 4 threads | passed; axioms `propext`, `Classical.choice`, `Quot.sound` | Lean kernel and NanoDa: passed, 1,855 s; peak 6.7 GiB (macOS, LOCAL=1) | original accepted, changed doubling count rejected | 2026-12-15 |
+| f2a5770 | v4.37.0-rc1 | 7,749 jobs, 2,876 s; peak 6.8 GiB | passed; only the three standard axioms | Lean kernel and NanoDa: passed, 1,699 s; peak 7.7 GiB | baseline accepted; one copy in place of two rejected, 1,744 s | 2026-12-16 |
 
-The run's record, [certificates/public-validation.json](certificates/public-validation.json), pins its 166 inputs.
-Of these, only the wording of `formalization.yaml` and `certificates/README.md` has changed since (the disclosure
-change: [reviews/disclosure-amendment.json](reviews/disclosure-amendment.json)). No Lean source, Lake file, toolchain,
-Comparator configuration, certificate or check script has changed since that run, so it covers this commit.
-Earlier the same Lean files passed a replay of the whole exported proof in both kernels, and controls: 17 altered
-certificates rejected, and Comparator rejecting a changed statement
-([certificates/validation.json](certificates/validation.json)).
+No Lean source, Lake file, toolchain, Comparator configuration or check script has changed since f2a5770, so its runs
+cover every later commit. The same Lean files passed earlier checks on 2026-12-15: a clean rebuild and Comparator
+with both kernels ([public-validation.json](verification/public-validation.json)), and a replay of the whole
+exported proof in both kernels with 17 altered certificates rejected ([validation.json](verification/validation.json)).
 
 ## Novelty and audience
 
-Before this proof the catalog listed SP-09 as partially resolved, with equality known in special cases.
+Before this proof the catalog listed SP-09 as partially resolved; it now lists it as Lean verified (pull request
+#454). Equality was known in special cases.
 The proof builds on Holden's report and an earlier three-point manuscript, both in the catalog and cited in the
 paper; it makes no priority claim and uses none of the earlier certificate's data.
 GPT 6.3 Astra constructs the proof. Claude Opus 5.5 and GPT 6.1 Sol formalize it in Lean. The author directs the
