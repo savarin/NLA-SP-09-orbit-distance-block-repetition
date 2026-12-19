@@ -13,7 +13,10 @@ it, `2026-12-13-ai-reader-test-1/`. Each audit says, in this order:
 
 1. **Verdict**, in one line: correct, correct after fixes, or gap found.
 2. **What was read**: the file, its revision and its SHA-256. If that revision is not a commit of
-   this repository, keep a byte-for-byte copy in `revisions/`, so anyone can check the hash.
+   this repository, keep a byte-for-byte copy in `revisions/`, so anyone can check the hash. A cited
+   file that is someone else's is linked at a fixed commit instead; one that is lost, or must not be
+   published, says so with its reason. Both go in a `| SHA-256 | File | Where |` table under
+   `## Cited files kept elsewhere`, after this folder's other sections.
 3. **Who**: the reviewer as the subject, by model or name ("GPT 6.1 Sol read…"), and whether they
    took any part in writing the text they checked.
 4. **What was checked**, step by step, and how: by hand, numerically, or in Lean.
