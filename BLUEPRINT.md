@@ -18,20 +18,20 @@ matrices to sum to zero, and t⁴ charges their squared commutator. A commuting 
 
 ## Key lemmas
 
-| Paper | Lean file under `lean/Proof/` | Status |
-|---|---|---|
-| Lemma 2.1, Matching | `Matching.lean` | proved |
-| Theorem 3.1, Rigidity: value (m > 0) and optimizers (m ≥ 0) | `Rigidity.lean` | proved, with the certificate |
-| Lemma 4.1, Traced Gram lift | `LowerCompletedSquare.lean`; ordered lift in `LowerGramLift.lean` | proved |
-| Proposition 5.1, Upper bound | `UpperBound.lean` | proved |
-| Lemma 6.1, Tested Schur inequality | `LowerSchurFamily.lean` | proved |
-| Lemma 6.2, One-sided control | `LowerTransverse.lean`, `LowerWeighted.lean` | proved |
-| Lemma 6.3, Rate from the actual energy | `LowerActualEnergy.lean` | proved |
-| Lemma 6.4, Correction and forced sum | `LowerCompactInputs.lean`, `LowerCorrection.lean` | proved |
-| Lemma 6.5, Fourth-order limit | `LowerFourthLimit.lean` | proved |
-| Proposition 6.6, Lower bound | `LowerBound.lean` | proved |
-| Trace obstruction (proof of 6.6) | `TraceObstruction.lean`, `LowerObstruction.lean` | proved |
-| Theorem 1.2 | `Main.lean`, `lean/Solution.lean` | proved, in existence form |
+| Paper | Lean file | Declaration | Status |
+|---|---|---|---|
+| Lemma 2.1, Matching | `lean/Proof/Matching.lean` | `matching_single`, `matching_double` | proved |
+| Theorem 3.1, Rigidity: value (m > 0) and optimizers (m ≥ 0) | `lean/Proof/Rigidity.lean` | `rigidity_value`, `rigidity_optimizers` | proved, with the certificate |
+| Lemma 4.1, Traced Gram lift | `lean/Proof/LowerCompletedSquare.lean`; ordered lift in `lean/Proof/LowerGramLift.lean` | `trace_identity`; `expansion` | proved |
+| Proposition 5.1, Upper bound | `lean/Proof/UpperBound.lean` | `doubled_upper_bound` | proved |
+| Lemma 6.1, Tested Schur inequality | `lean/Proof/LowerSchurFamily.lean` | `necessary` | proved |
+| Lemma 6.2, One-sided control | `lean/Proof/LowerTransverse.lean`, `lean/Proof/LowerWeighted.lean` | `slice_norm_bound`, `one_sided` | proved |
+| Lemma 6.3, Rate from the actual energy | `lean/Proof/LowerActualEnergy.lean` | `energy_inequality` | proved |
+| Lemma 6.4, Correction and forced sum | `lean/Proof/LowerCompactInputs.lean`, `lean/Proof/LowerCorrection.lean` | `compact_limits`, `correction_necessary` | proved |
+| Lemma 6.5, Fourth-order limit | `lean/Proof/LowerFourthLimit.lean` | `limiting_inequality` | proved |
+| Proposition 6.6, Lower bound | `lean/Proof/LowerBound.lean` | `single_lower_bound` | proved |
+| Trace obstruction (proof of 6.6) | `lean/Proof/TraceObstruction.lean`, `lean/Proof/LowerObstruction.lean` | `trace_obstruction_identity`, `matching_obstruction_pos` | proved |
+| Theorem 1.2 | `lean/Proof/Main.lean`, `lean/Solution.lean` | `main_theorem`; `doubling_decreases_orbit_distance`, `block_repetition_question_false` | proved, in existence form |
 
 ## Pitfalls
 
@@ -67,14 +67,14 @@ competitors and transverse control. `LowerQuadraticError.lean`, `LowerEnergyScal
 ## Proof data
 
 Generated here and checked by Lean, never trusted: `RigidityData{0,1,2}.lean`, `RigidityGramData{0,1,2}.lean`,
-`RigidityTraceData{0,1,2}.lean` and `RigidityKernelData.lean`, from `certificates/own_certificate.json` (SHA-256
+`RigidityTraceData{0,1,2}.lean` and `RigidityKernelData.lean`, from `support/own_certificate.json` (SHA-256
 `14b9d411…`); `UpperWitnessData.lean`, 108 matrices checked by `UpperSkew`, `UpperCoeff` and `UpperGram{2,3,4}.lean`;
 `LowerGramData{0..9}.lean`, the full ordered-word Gram; seven hints in `LowerSecondVariation.lean` and
-`LowerStationarity.lean` from `certificates/export_lower_hints.py`, and nine in `LowerTransverseData.lean` from
-`certificates/export_transverse_hints.py`.
+`LowerStationarity.lean` from `support/export_lower_hints.py`, and nine in `LowerTransverseData.lean` from
+`support/export_transverse_hints.py`.
 
 ## Build
 
 All 118 proof modules form one import chain after the Mathlib barrier, so the build stays under 7 GiB. Earlier runs and
-their records: `verification/validation.json` and `verification/public-validation.json`; the README's
+their records: `support/validation.json` and `support/public-validation.json`; the README's
 Verification table lists each run.

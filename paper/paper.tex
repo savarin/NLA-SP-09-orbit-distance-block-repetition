@@ -735,7 +735,7 @@ answer; they do not assert the stronger prescribed-count supplement below.
 
 \section{The input from the three-point theorem}\label{sec:input}
 We adapt the moment and relation-kernel method of \cite{rigid,cert}, but use the independently
-generated data \texttt{certificates/own\_certificate.json}~\cite{own-cert}.
+generated data \texttt{support/own\_certificate.json}~\cite{own-cert}.
 Its generator \texttt{generate\_own.py} computes exact model kernels, finds a strictly feasible
 numerical point, rounds and projects onto the exact trace equations, then supplies exact
 positivity witnesses. No entry of the original certificate and no original reconstruction
@@ -777,7 +777,7 @@ The integer test bounds $|a+bs|$ by $|a|+2|b|$, so its positive row margins impl
 In particular the congruence matrices are invertible (a singular congruence could not give a
 positive definite matrix), and $\operatorname{range}B_0=\operatorname{range}K_0$.
 The distinguished column $q$ and its nonzero model trace are checked as well. The contract and
-normalizations are in \texttt{certificates/OWN\_FORMAT.md}; the kernel-checked positivity,
+normalizations are in \texttt{support/OWN\_FORMAT.md}; the kernel-checked positivity,
 trace identity and relation forcing are in \texttt{Proof/Rigidity.lean} and its imports.
 
 If $\norm{D'}^2\le\gamma$, both localizers are positive, since $D'^*D'$ and $D'D'^*$

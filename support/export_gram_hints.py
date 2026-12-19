@@ -24,7 +24,7 @@ open Matrix UpperGeometry LowerStationarity
 open scoped Matrix.Norms.L2Operator
 """
 def render():
-    spec = importlib.util.spec_from_file_location('own_arithmetic',ROOT/'certificates/coefficients_check.py')
+    spec = importlib.util.spec_from_file_location('own_arithmetic',ROOT/'support/coefficients_check.py')
     m=importlib.util.module_from_spec(spec)
     with redirect_stdout(io.StringIO()):
         spec.loader.exec_module(m)

@@ -52,7 +52,7 @@ def matrix(M):
 
 
 def render():
-    spec = importlib.util.spec_from_file_location('sp09_paper_arithmetic', ROOT / 'certificates' / 'coefficients_check.py')
+    spec = importlib.util.spec_from_file_location('sp09_paper_arithmetic', ROOT / 'support' / 'coefficients_check.py')
     mod = importlib.util.module_from_spec(spec)
     with redirect_stdout(io.StringIO()):
         spec.loader.exec_module(mod)

@@ -11,10 +11,10 @@ conjugate of I is I.
 
 | Part | State |
 |---|---|
-| Paper | final, 17 pages (`paper/paper.tex`, SHA-256 `7bace6ba…`). No human review. AI checks only; the last read `fb3aad12…`, and reviews/ lists every change since: [reviews/](reviews/README.md) |
+| Paper | final, 17 pages (`paper/paper.tex`, SHA-256 `0fb3f4ca…`). No human review. AI checks only; the last read `fb3aad12…`, and reviews/ lists every change since: [reviews/](reviews/README.md) |
 | Lean statement, `lean/Challenge.lean` | two theorems; imports only Mathlib; the boundary check passes |
 | Lean proof | proved, using only the three standard axioms; [BLUEPRINT.md](BLUEPRINT.md) maps each paper step |
-| Proof data | an exact certificate generated here, `certificates/own_certificate.json`, checked by exact arithmetic and in Lean: [certificates/](certificates/README.md) |
+| Proof data | an exact certificate generated here, `support/own_certificate.json`, checked by exact arithmetic and in Lean: [support/](support/README.md) |
 
 | Paper | Lean file | Proof |
 |---|---|---|
@@ -57,7 +57,7 @@ distance and block repetition, and state the two theorems. Everything else is ch
     uv run scripts/check_boundary.py         # the two targets, imports and axioms
     bash scripts/run_comparator.sh           # Comparator with NanoDa; Linux, or LOCAL=1 on macOS
     bash scripts/negative_control.sh         # must reject one copy in place of two
-    python3 certificates/rigidity_check.py certificates/own_certificate.json   # the certificate, exactly
+    python3 support/rigidity_check.py support/own_certificate.json             # the certificate, exactly
 
 The 118 proof files build one after another, which keeps memory under 7 GiB. Further controls, which reject
 altered data or a weakened step: [scripts/checks/](scripts/checks/README.md).
@@ -72,8 +72,8 @@ Each check on record, with its revision and date; full records in [verification/
 
 No Lean source, Lake file, toolchain, Comparator configuration or check script has changed since f2a5770, so its runs
 cover every later commit. The same Lean files passed earlier checks on 2026-12-15: a clean rebuild and Comparator
-with both kernels ([public-validation.json](verification/public-validation.json)), and a replay of the whole
-exported proof in both kernels with 17 altered certificates rejected ([validation.json](verification/validation.json)).
+with both kernels ([public-validation.json](support/public-validation.json)), and a replay of the whole
+exported proof in both kernels with 17 altered certificates rejected ([validation.json](support/validation.json)).
 
 ## Novelty and audience
 

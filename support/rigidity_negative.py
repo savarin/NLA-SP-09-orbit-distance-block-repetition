@@ -2,7 +2,7 @@
 
 The alterations are made in memory only; the certificate file is never changed. After the first
 test each altered input gets its own SHA-256 pin, so a rejection comes from the arithmetic, not
-from the digest. Usage: python3 -I -B certificates/rigidity_negative.py [path/to/certificate]
+from the digest. Usage: python3 -I -B support/rigidity_negative.py [path/to/certificate]
 """
 from pathlib import Path
 from contextlib import redirect_stdout

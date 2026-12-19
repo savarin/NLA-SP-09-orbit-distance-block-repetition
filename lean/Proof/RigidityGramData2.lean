@@ -1,6 +1,6 @@
 /-
 Project-generated SP-09 certificate data; released under the repository LICENSE.
-Generated independently by certificates/generate_own.py; see certificates/README.md.
+Generated independently by support/generate_own.py; see support/README.md.
 Source SHA-256: 14b9d4119d0ae1918aeda915e8aa54bae540e44b3fb05a520ed21fd7ae29c8c9
 Generated products are untrusted hints, checked by RigidityGram2.lean.
 -/

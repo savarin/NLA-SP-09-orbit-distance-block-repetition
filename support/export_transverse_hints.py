@@ -17,7 +17,7 @@ END = '-- END project-computed transverse hints\n'
 
 def render():
     def load(name, file):
-        spec = importlib.util.spec_from_file_location(name, ROOT / 'certificates' / file)
+        spec = importlib.util.spec_from_file_location(name, ROOT / 'support' / file)
         mod = importlib.util.module_from_spec(spec)
         with redirect_stdout(io.StringIO()):
             spec.loader.exec_module(mod)

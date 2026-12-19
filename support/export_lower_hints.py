@@ -17,7 +17,7 @@ END = '-- END project-computed lower flat hints\n'
 
 def render():
     def load(name, file):
-        spec = importlib.util.spec_from_file_location(name, ROOT / 'certificates' / file)
+        spec = importlib.util.spec_from_file_location(name, ROOT / 'support' / file)
         mod = importlib.util.module_from_spec(spec)
         with redirect_stdout(io.StringIO()):
             spec.loader.exec_module(mod)
@@ -40,11 +40,11 @@ def render():
 
 
 def render_linear():
-    spec = importlib.util.spec_from_file_location('lower_linear_arithmetic', ROOT / 'certificates' / 'coefficients_check.py')
+    spec = importlib.util.spec_from_file_location('lower_linear_arithmetic', ROOT / 'support' / 'coefficients_check.py')
     c = importlib.util.module_from_spec(spec)
     with redirect_stdout(io.StringIO()):
         spec.loader.exec_module(c)
-    spec = importlib.util.spec_from_file_location('lower_linear_renderer', ROOT / 'certificates' / 'export_upper_hints.py')
+    spec = importlib.util.spec_from_file_location('lower_linear_renderer', ROOT / 'support' / 'export_upper_hints.py')
     h = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(h)
     Z = c.rho @ c.D.adj

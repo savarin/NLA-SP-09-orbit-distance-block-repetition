@@ -77,8 +77,8 @@ sources:
     note: "Credit for the method only. No entries or original reconstruction scripts are used."
   - title: "Project-generated exact trace certificate for the three-point theorem"
     type: "certificate"
-    id: "certificates/own_certificate.json (SHA-256 14b9d4119d0ae1918aeda915e8aa54bae540e44b3fb05a520ed21fd7ae29c8c9)"
-    location: "Whole file; certificates/OWN_FORMAT.md"
+    id: "support/own_certificate.json (SHA-256 14b9d4119d0ae1918aeda915e8aa54bae540e44b3fb05a520ed21fd7ae29c8c9)"
+    location: "Whole file; support/OWN_FORMAT.md"
     relationship: "other"
     author_endorsement: "participated"
     note: "Generated from the model; exact equations, positivity and relation kernels checked in Lean."
@@ -90,9 +90,9 @@ status:
     The actual energy inequality is proved before the quadratic rate is derived.
     The proof library and Solution have zero holes; Challenge's two intentional
     statement holes are excluded from these counts. Both kernels and all controls pass
-    on the identical proof sources (verification/validation.json).
+    on the identical proof sources (support/validation.json).
     A clean rebuild and a Comparator run with both kernels are recorded in
-    verification/public-validation.json. The prescribed-repetition supplement is paper only.
+    support/public-validation.json. The prescribed-repetition supplement is paper only.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -167,8 +167,8 @@ review:
     is credited with later unread changes. Prior independent rebuilding and selected
     theorem/axiom checks were made by Claude Opus 5.5. The identical proof sources passed
     whole-closure Lean/NanoDa replay, axiom audits, Lean and certificate alterations,
-    and real Comparator statement-mutation control (verification/validation.json).
-    A clean rebuild and a Comparator run with both kernels are in verification/public-validation.json.
+    and real Comparator statement-mutation control (support/validation.json).
+    A clean rebuild and a Comparator run with both kernels are in support/public-validation.json.
     No human expert has reviewed the proof.
 
 alignment:
