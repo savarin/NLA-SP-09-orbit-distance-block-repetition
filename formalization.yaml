@@ -27,7 +27,7 @@ sources:
   - title: "Finite repetition can decrease unitary-orbit distance"
     authors: ["Ezzeri Esa"]
     type: "manuscript"
-    id: "paper/paper.pdf in this repository"
+    id: "paper/preprint.pdf in this repository"
     location: "Theorem 1.2, existence form; Sections 2-7"
     relationship: "formalizes"
     author_endorsement: "participated"

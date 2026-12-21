@@ -11,7 +11,7 @@ conjugate of I is I.
 
 | Part | State |
 |---|---|
-| Paper | final, 17 pages (`paper/paper.tex`, SHA-256 `0fb3f4ca…`). No human review. AI checks only; the last read `fb3aad12…`, and reviews/ lists every change since: [reviews/](reviews/README.md) |
+| Paper | final, 17 pages (`paper/preprint.tex`, SHA-256 `09924fcc…`). No human review. AI checks only; the last read `fb3aad12…`, and reviews/ lists every change since: [reviews/](reviews/README.md) |
 | Lean statement, `lean/Challenge.lean` | two theorems; imports only Mathlib; the boundary check passes |
 | Lean proof | proved, using only the three standard axioms; [BLUEPRINT.md](BLUEPRINT.md) maps each paper step |
 | Proof data | an exact certificate generated here, `support/own_certificate.json`, checked by exact arithmetic and in Lean: [support/](support/README.md) |

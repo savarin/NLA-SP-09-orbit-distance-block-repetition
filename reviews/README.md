@@ -27,7 +27,7 @@ with text it never read.
 
 An example verdict line:
 
-> Correct. Read `paper/paper.tex` at `1b4fde1` (SHA-256 `3f2a…`); every step re-derived by hand;
+> Correct. Read `paper/preprint.tex` at `1b4fde1` (SHA-256 `3f2a…`); every step re-derived by hand;
 > the remark in Section 3 not checked.
 
 ## Audits in this folder
@@ -57,3 +57,7 @@ mathematics is unchanged ([disclosure-amendment.json](revisions/2026-12-15-discl
 
 On 2026-12-19, paths only: the certificate folder `certificates/` became `support/`, and the paper names the new path
 in two places (`paper.tex`, the certificate data and its format) and in one bibliography entry (`refs.bib`).
+
+On 20 December 2026 the files `paper/paper.tex` and `paper/paper.pdf` became `paper/preprint.tex` and
+`paper/preprint.pdf`, and page one's foot gained one line: "Preprint, 15 December 2026. Not peer reviewed." Audits
+name the paper by its old file name.
