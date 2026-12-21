@@ -1,8 +1,7 @@
 # Support
 
-What the result needs beyond the paper, the Lean and the run records: certificate data and its checker, the
-provenance of a vendored library, records of earlier checks. Each file is named here with what it is. A file that
-must differ from the template is listed under "Differences from the template", with the reason.
+What this result needs beyond the paper, the Lean and the run records, each file named here with what
+it is.
 
 All code and generated data here use the repository LICENSE. The original trace-certificate method is credited in the
 paper; our own generator uses no original numbers or reconstruction code.
