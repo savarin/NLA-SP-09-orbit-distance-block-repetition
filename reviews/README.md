@@ -23,7 +23,9 @@ it, `2026-12-13-ai-reader-test-1/`. Each audit says, in this order:
 5. **What was not checked**, said plainly.
 
 After the audits, list what changed in the paper since the last one, so that no audit is credited
-with text it never read.
+with text it never read. A record kept in `revisions/` beside the copies, such as the author's notes on
+what changed between readings or the list of files a reader was given, is listed under
+`## Records kept with the revisions`, one line each: `` - `revisions/<file>`: what it is ``.
 
 An example verdict line:
 
@@ -61,3 +63,16 @@ in two places (`paper.tex`, the certificate data and its format) and in one bibl
 On 20 December 2026 the files `paper/paper.tex` and `paper/paper.pdf` became `paper/preprint.tex` and
 `paper/preprint.pdf`, and page one's foot gained one line: "Preprint, 15 December 2026. Not peer reviewed." Audits
 name the paper by its old file name.
+
+## Records kept with the revisions
+
+- `revisions/changes.md`: the author's list of the changes C1–C24 between the revisions the readers read
+- `revisions/lower-energy-details.md`: a draft of change notes for Section 6 that `changes.md` incorporates
+- `revisions/lower-gram-details.md`: a draft of change notes for Sections 4 and 6 that `changes.md` incorporates
+- `revisions/lower-limit-details.md`: a draft of change notes for Section 6 that `changes.md` incorporates
+- `revisions/lower-normalization-details.md`: a draft of change notes for Section 6 that `changes.md` incorporates
+- `revisions/repairs.md`: the author's map from each derivation the first reader asked for to its change
+- `revisions/2026-12-15-disclosure-amendment.json`: the record of the AI disclosure's correction after reader 3
+- `revisions/reader-1/manifest.json`: the list of the files reader 1 was given, with their SHA-256
+- `revisions/reader-2/manifest.json`: the list of the files reader 2 was given, with their SHA-256
+- `revisions/reader-3/manifest.json`: the list of the files reader 3 was given, with their SHA-256
