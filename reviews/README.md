@@ -36,6 +36,9 @@ On 20 December 2026 the files `paper/paper.tex` and `paper/paper.pdf` became `pa
 `paper/preprint.pdf`, and page one's foot gained one line: "Preprint, 15 December 2026. Not peer reviewed." Audits
 name the paper by its old file name.
 
+On 24 December 2026 the Context credited the known equality cases to their authors (Marcoux and Zhang; Marcoux,
+Sarkowicz and Zhang; Holden), and page one's date became 24 December 2026; the mathematics is unchanged.
+
 ## Records kept with the revisions
 
 - `revisions/changes.md`: the author's list of the changes C1–C24 between the revisions the readers read

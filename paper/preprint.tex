@@ -13,7 +13,7 @@
 \newcommand{\Z}{\mathbb Z}
 
 \title{Finite repetition can decrease unitary-orbit distance}
-\date{Preprint, 15 December 2026. Not peer reviewed.}
+\date{Preprint, 24 December 2026. Not peer reviewed.}
 \subjclass[2020]{15A60, 15A18}
 \keywords{unitary orbit, operator norm, normal matrices, block repetition, matrix amplification}
 
@@ -86,9 +86,11 @@ $A(t),B(t)$. The formal statements are in \texttt{lean/Challenge.lean} and their
 \subsection*{Context}
 % Who posed the question, what was known, and the best result before ours.
 Marcoux and Zhang posed the question in their study of unitary orbits in UHF
-C$^*$-algebras~\cite[Question 5.4]{marcoux-zhang}. The catalog entry~\cite{nla-catalog} records it, and the cases where equality was known: normal matrices
-of order two, self-adjoint matrices of every order, and normal pairs in which one spectrum has
-at most two distinct points. It also records strict decreases for some non-normal pairs, so
+C$^*$-algebras~\cite[Question 5.4]{marcoux-zhang}. The catalog entry~\cite{nla-catalog} records it.
+Equality was known for normal matrices of order two~\cite[Theorem~5.3]{marcoux-zhang}, for
+self-adjoint matrices of every order~\cite[Corollary~3.5]{marcoux-sarkowicz-zhang}, and for normal
+pairs in which one spectrum has at most two distinct points~\cite[Corollary~2]{holden-two-point}.
+Strict decreases for some non-normal pairs~\cite[Theorem~5.1]{marcoux-zhang} show that
 normality cannot simply be omitted. The closest earlier result concerns one pair with three
 distinct eigenvalues on each side, $A_0$ and $-A_0$ of Section~\ref{sec:reference}: for it,
 equality holds at every repetition count, and every optimal unitary has an explicit

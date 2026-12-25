@@ -2,7 +2,7 @@
 
 *Finite repetition can decrease unitary-orbit distance*
 
-A preprint dated 15 December 2026, not peer reviewed: [preprint.pdf](preprint.pdf), 17 pages.
+A preprint dated 24 December 2026, not peer reviewed: [preprint.pdf](preprint.pdf), 17 pages.
 [BLUEPRINT.md](../BLUEPRINT.md) maps each step to its Lean file.
 
 ## Highlights
@@ -35,7 +35,7 @@ A preprint dated 15 December 2026, not peer reviewed: [preprint.pdf](preprint.pd
 | File | What it is |
 |---|---|
 | [preprint.pdf](preprint.pdf) | the paper, 17 pages |
-| [preprint.tex](preprint.tex) | its source, SHA-256 `09924fcc…` |
+| [preprint.tex](preprint.tex) | its source, SHA-256 `c5de99cb…` |
 | [refs.bib](refs.bib) | the references |
 | [style.sty](style.sty) | the style shared by papers made from the template |
 | [figures/cycle.tex](figures/cycle.tex) | a figure's source |

@@ -11,7 +11,7 @@ conjugate of I is I.
 
 | Part | State |
 |---|---|
-| Paper | final, 17 pages (`paper/preprint.tex`, SHA-256 `09924fcc…`). No human review. AI checks only; the last read `fb3aad12…`, and reviews/ lists every change since: [reviews/](reviews/README.md) |
+| Paper | final, 17 pages (`paper/preprint.tex`, SHA-256 `c5de99cb…`). No human review. AI checks only; the last read `fb3aad12…`, and reviews/ lists every change since: [reviews/](reviews/README.md) |
 | Lean statement, `lean/Challenge.lean` | two theorems; imports only Mathlib; the boundary check passes |
 | Lean proof | proved, using only the three standard axioms; [BLUEPRINT.md](BLUEPRINT.md) maps each paper step |
 | Proof data | an exact certificate generated here, `support/own_certificate.json`, checked by exact arithmetic and in Lean: [support/](support/README.md) |
@@ -79,7 +79,7 @@ exported proof in both kernels with 17 altered certificates rejected ([validatio
 ## Novelty and audience
 
 Before this proof the catalog listed SP-09 as partially resolved; it now lists it as Lean verified (pull request
-#454). Equality was known in special cases.
+#454). Equality was known in special cases, from Marcoux and Zhang, Marcoux, Sarkowicz and Zhang, and Holden.
 The proof builds on Holden's report and an earlier three-point manuscript, both in the catalog and cited in the
 paper; it makes no priority claim and uses none of the earlier certificate's data.
 GPT 6.3 Astra constructs the proof. Claude Opus 5.5 and GPT 6.1 Sol formalize it in Lean. The author directs the
