@@ -69,9 +69,9 @@ Each check on record, with its revision and date; full records in [verification/
 | Revision | Toolchain | Build | Boundary check | Comparator | Negative control | Date |
 |---|---|---|---|---|---|---|
 | f2a5770 | v4.37.0-rc1 | 7,749 jobs, 2,876 s; peak 6.8 GiB | passed; only the three standard axioms | Lean kernel and NanoDa: passed, 1,699 s; peak 7.7 GiB | baseline accepted; one copy in place of two rejected, 1,744 s | 2026-12-16 |
-| 77fe50c | v4.37.0-rc1 | 7,749 jobs, 2,768 s; peak 6.6 GiB | passed; only the three standard axioms | Lean kernel and NanoDa: passed, 1,681 s; peak 7.6 GiB | baseline accepted; one copy in place of two rejected, 1,807 s | 2026-12-19 |
+| 157fdf9 | v4.37.0-rc1 | 7,749 jobs, 3,063 s; peak 6.7 GiB | passed; only the three standard axioms | Lean kernel and NanoDa: passed, 2,201 s; peak 7.6 GiB | baseline accepted; one copy in place of two rejected, 2,329 s | 2026-12-24 |
 
-No Lean source, Lake file, toolchain, Comparator configuration or check script has changed since 77fe50c, so its runs
+No Lean source, Lake file, toolchain, Comparator configuration or check script has changed since 157fdf9, so its runs
 cover every later commit. The same Lean files passed earlier checks on 2026-12-15: a clean rebuild and Comparator
 with both kernels ([public-validation.json](support/public-validation.json)), and a replay of the whole
 exported proof in both kernels with 17 altered certificates rejected ([validation.json](support/validation.json)).
